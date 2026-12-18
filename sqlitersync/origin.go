@@ -54,8 +54,8 @@ const pageDataSQL = "SELECT pgno, data" +
 // ORIGIN_END.
 func originSide(s *rsync) (err error) {
 	// Register the hash and agghash SQL functions before the first
-	// connection opens — modernc registration is process-global and
-	// applies only to connections opened afterwards (hash.Register).
+	// connection opens — the dedicated driver installs per-connection
+	// SQL functions (hash.Register).
 	err = hash.Register()
 	if err != nil {
 		return err
@@ -91,13 +91,13 @@ func originSide(s *rsync) (err error) {
 
 	// The origin file must exist: C opens it with SQLITE_OPEN_READWRITE,
 	// which fails when the file is missing (sqlite3_rsync.c L1385-1391).
-	// modernc would create an empty database instead, so the port checks
+	// some SQLite drivers would create an empty database instead, so the port checks
 	// first — same clear failure, different mechanism.
 	_, statErr := os.Stat(s.originPath)
 	if statErr != nil {
 		return s.w.WriteError(s.errMsgByte(), "cannot open origin %q: %s", s.originPath, statErr)
 	}
-	s.db, err = sql.Open("sqlite", s.originPath)
+	s.db, err = sql.Open("sqlite3-rsync", s.originPath)
 	if err != nil {
 		return s.w.WriteError(s.errMsgByte(), "cannot open origin %q: %s", s.originPath, err)
 	}
@@ -414,11 +414,11 @@ func originSide(s *rsync) (err error) {
 						return s.w.WriteError(s.errMsgByte(), "SQL statement [%s] failed: %s", pageDataSQL, readErr)
 					}
 					// C counts the page even when its writes fail: the
-				// write primitives are void, and the loop aborts on
-				// nWrErr only at the next iteration
-				// (sqlite3_rsync.c L1572-1581).
-				s.pageUpdates++
-				readErr = s.w.WriteByte(wire.OriginPage)
+					// write primitives are void, and the loop aborts on
+					// nWrErr only at the next iteration
+					// (sqlite3_rsync.c L1572-1581).
+					s.pageUpdates++
+					readErr = s.w.WriteByte(wire.OriginPage)
 					if readErr != nil {
 						return readErr
 					}

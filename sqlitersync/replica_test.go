@@ -206,7 +206,7 @@ func TestReplicaWalFix(t *testing.T) {
 	pageSize, pageCount := dbPageInfo(t, originPath)
 
 	replicaPath := filepath.Join(dir, "replica.db")
-	db, err := sql.Open("sqlite", replicaPath)
+	db, err := sql.Open("sqlite3-rsync", replicaPath)
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}
@@ -249,7 +249,7 @@ func TestReplicaWalFix(t *testing.T) {
 	// The fix must have kept the replica in WAL mode: page 1 reports
 	// write version 2 and the journal mode is still wal. Reading page
 	// 1 through sqlite_dbpage sees the WAL-merged view.
-	db, err = sql.Open("sqlite", replicaPath)
+	db, err = sql.Open("sqlite3-rsync", replicaPath)
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}
@@ -314,7 +314,7 @@ func TestReplicaPageSizeMismatch(t *testing.T) {
 	pageSize, pageCount := dbPageInfo(t, originPath)
 	replicaPath := filepath.Join(dir, "replica.db")
 	// A 512-byte-page replica.
-	db, err := sql.Open("sqlite", replicaPath)
+	db, err := sql.Open("sqlite3-rsync", replicaPath)
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}
@@ -416,7 +416,7 @@ func TestReplicaWrongEncoding(t *testing.T) {
 	createFixtureDB(t, originPath, 50)
 	pageSize, pageCount := dbPageInfo(t, originPath)
 	replicaPath := filepath.Join(dir, "replica.db")
-	db, err := sql.Open("sqlite", replicaPath)
+	db, err := sql.Open("sqlite3-rsync", replicaPath)
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}

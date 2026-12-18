@@ -292,7 +292,7 @@ func openTestReplica(t *testing.T, replicaPath string) *rsync {
 	if err != nil {
 		t.Fatalf("hash.Register() = %v", err)
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := sql.Open("sqlite3-rsync", ":memory:")
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}

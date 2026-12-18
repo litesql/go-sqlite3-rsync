@@ -8,9 +8,9 @@ import (
 )
 
 // mustOpenMemory opens an in-memory SQLite database for a test, after
-// ensuring the hash and agghash functions are registered. Registration
-// is process-global in modernc (see Register), so the first test that
-// calls this registers for the whole test process. MaxOpenConns(1)
+// ensuring the hash and agghash functions are registered. Register
+// initializes the dedicated driver once for the test process.
+// MaxOpenConns(1)
 // pins the test to a single connection: every :memory: database is
 // per-connection, and the tests run multiple queries.
 func mustOpenMemory(t *testing.T) *sql.DB {
@@ -19,7 +19,7 @@ func mustOpenMemory(t *testing.T) *sql.DB {
 	if err != nil {
 		t.Fatalf("Register() = %v", err)
 	}
-	db, err := sql.Open("sqlite", ":memory:")
+	db, err := sql.Open("sqlite3-rsync", ":memory:")
 	if err != nil {
 		t.Fatalf("sql.Open: %v", err)
 	}
@@ -80,7 +80,7 @@ func TestHashScalarNull(t *testing.T) {
 }
 
 // TestHashScalarError proves that a numeric argument makes hash(X)
-// fail: modernc delivers it as int64, which the function rejects (the
+// fail: mattn delivers it as int64, which the function rejects (the
 // C code would hash the value's text form; reproducing SQLite's
 // value-to-text conversion is out of scope).
 func TestHashScalarError(t *testing.T) {
@@ -170,8 +170,7 @@ func TestAggHashError(t *testing.T) {
 }
 
 // TestRegisterIdempotent checks the Register contract: repeated calls
-// succeed (the registration happens once per process; modernc would
-// reject a second registration of the same name). The cold path is
+// succeed (the registration happens once per process). The cold path is
 // covered by whichever test calls Register first; this test only
 // proves that later calls are idempotent.
 func TestRegisterIdempotent(t *testing.T) {

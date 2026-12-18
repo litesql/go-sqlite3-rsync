@@ -386,7 +386,7 @@ func newReplicaDifferentWithAgghash(t *testing.T, dir string) *scenario {
 	createFixtureDB(t, replicaPath, minRowsForMaxAgghash)
 	// Change the x of the first 15 rows (rowid <= 15): exactly their
 	// leaf pages differ now — the pages of the first hash chunk.
-	db, err := sql.Open("sqlite", replicaPath)
+	db, err := sql.Open("sqlite3-rsync", replicaPath)
 	if err != nil {
 		t.Fatalf("sql.Open(%q): %v", replicaPath, err)
 	}

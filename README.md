@@ -10,7 +10,7 @@
 [![GitHub Release](https://img.shields.io/github/v/release/caasmo/go-sqlite-rsync?style=flat)]()
 [![Built Go](https://img.shields.io/badge/built_with-Go-00ADD8.svg?style=flat)]()
 
-[Pure-Go](https://modernc.org/sqlite) port of the [sqlite3_rsync](https://sqlite.org/rsync.html) [protocol](sqlitersync/README.md): page-level, bandwidth-efficient delta sync of live SQLite databases via origin/replica roles over any io.ReadWriter, transport-agnostic. Byte-exact against the reference C implementation, with a few documented deviations (see [Porting notes](#porting-notes)).
+[CGO](https://github.com/mattn/go-sqlite3) port of the [sqlite3_rsync](https://sqlite.org/rsync.html) [protocol](sqlitersync/README.md): page-level, bandwidth-efficient delta sync of live SQLite databases via origin/replica roles over any io.ReadWriter, transport-agnostic. Byte-exact against the reference C implementation, with a few documented deviations (see [Porting notes](#porting-notes)).
 
 ## Contents
 
@@ -69,24 +69,10 @@ go build -o sqlite-rsync-client ./cmd/sqlite-rsync/replica/daemon
 
 ## POSIX file locking
 
-All POSIX platforms (Linux, macOS, BSD, etc.) use per-process locks for SQLite, not per-handle locks. If you open the same database with two different SQLite driver implementations in the same process and close one of them, you can hit locking issues. 
-
-This library uses modernc.org/sqlite. Your app must use the same driver. In that case the app pools and this library pools both resolve to one modernc.org/sqlite lib, so all pools share the same in-memory inode table. Closing an origin sync parks its handle when the other pools still hold locks, so the app keeps its OS lock.
-
-A modernc.org/sqlite lib handle does not close the OS file right away. It first unlocks its own lock, then looks at the shared inode table to see if anyone else in this process still holds a lock. If yes, it parks its file handle instead of closing it, so the OS lock stays alive for the other handles:
-
-```
-_unixClose(file):
-  _unixUnlock(file, NO_LOCK)  # drop my lock, decrement shared counts
-  enter(inode.lockMutex)
-  if inode.nLock != 0:        # someone else in same process still holds a lock
-    park file.fd in inode.unused  # do NOT close, OS lock stays
-  else:
-    close(file.fd)            # no one left, safe to close
-  leave(inode.lockMutex)
-```
-
-That parking only works when all pools share one inode table, meaning one engine. With two separate engines each has its own table, the closer sees zero locks in its table and really closes, and POSIX then drops every lock of the process including the survivor's. The survivor still thinks it is locked, the OS says it is not.
+All POSIX platforms (Linux, macOS, BSD, etc.) use process-wide SQLite locks. The library uses
+`github.com/litesql/go-sqlite3` through its dedicated `sqlite3-rsync` SQL driver registration.
+Applications that open the same database should coordinate pools and connection lifetimes as usual
+to avoid conflicting writers or stale locks.
 
 ## Porting notes
 

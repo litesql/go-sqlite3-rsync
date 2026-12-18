@@ -22,8 +22,8 @@ const insertPageSQL = "INSERT INTO sqlite_dbpage(pgno,data,schema)VALUES(?1,?2,'
 // ending with ORIGIN_END or end of stream.
 func replicaSide(s *rsync) (err error) {
 	// Register the hash and agghash SQL functions before the first
-	// connection opens — modernc registration is process-global and
-	// applies only to connections opened afterwards (hash.Register).
+	// connection opens — the dedicated driver installs per-connection
+	// SQL functions (hash.Register).
 	err = hash.Register()
 	if err != nil {
 		return err
@@ -141,7 +141,7 @@ func replicaSide(s *rsync) (err error) {
 
 			// Open the in-memory database and attach the replica
 			// file (C L1814-1823).
-			s.db, readErr = sql.Open("sqlite", ":memory:")
+			s.db, readErr = sql.Open("sqlite3-rsync", ":memory:")
 			if readErr != nil {
 				return s.w.WriteError(wire.ReplicaError, "cannot open in-memory database: %s", readErr)
 			}
