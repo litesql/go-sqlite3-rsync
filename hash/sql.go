@@ -12,7 +12,7 @@ import (
 // SQL function implementations (sqlite3_rsync.c L848-900)
 // ---------------------------------------------------------------------
 
-// hashFunc implements the hash(X) SQL function: the 160-bit hash of
+// HashFunc implements the hash(X) SQL function: the 160-bit hash of
 // its argument, returned as a 20-byte BLOB. Port of hashFunc
 // (sqlite3_rsync.c L853-869): NULL hashes to NULL, BLOBs are hashed
 // byte-for-byte and TEXT as its text bytes.
@@ -26,7 +26,7 @@ import (
 //
 // TEXT is converted with its full byte length by mattn, including an
 // embedded NUL byte, so this implementation matches the C text behavior.
-func hashFunc(arg any) ([]byte, error) {
+func HashFunc(arg any) ([]byte, error) {
 	if arg == nil {
 		return nil, nil
 	}
@@ -47,7 +47,7 @@ func hashFunc(arg any) ([]byte, error) {
 	return sum[:], nil
 }
 
-// agghashAggregate is the state object of the agghash(X) aggregate
+// AgghashAggregate is the state object of the agghash(X) aggregate
 // function.
 //
 // An aggregate function, like COUNT or SUM, is called once per input
@@ -65,7 +65,7 @@ func hashFunc(arg any) ([]byte, error) {
 // its finalizer returns no result — SQL NULL — when the context was
 // never allocated (empty input or all-NULL input). The started flag
 // reproduces that: Done returns NULL until the first non-NULL Step.
-type agghashAggregate struct {
+type AgghashAggregate struct {
 	cx      HashContext // running hash state
 	started bool        // a non-NULL argument has been stepped
 }
@@ -75,7 +75,7 @@ type agghashAggregate struct {
 // and TEXT as its text bytes. Numeric arguments return an error and
 // TEXT with an embedded NUL byte arrives truncated (same named gaps as
 // hashFunc).
-func (a *agghashAggregate) Step(arg any) error {
+func (a *AgghashAggregate) Step(arg any) error {
 	if arg == nil {
 		return nil
 	}
@@ -100,7 +100,7 @@ func (a *agghashAggregate) Step(arg any) error {
 // Done returns the aggregate value. Port of agghashFinal (sqlite3_rsync.c
 // L895-900): SQL NULL when no non-NULL argument was ever stepped,
 // otherwise the 20-byte hash of the concatenation.
-func (a *agghashAggregate) Done() ([]byte, error) {
+func (a *AgghashAggregate) Done() ([]byte, error) {
 	if !a.started {
 		return nil, nil
 	}
@@ -155,11 +155,11 @@ func Register() error {
 func registerFunctions() error {
 	sql.Register("sqlite3-rsync", &sqlite3.SQLiteDriver{
 		ConnectHook: func(conn *sqlite3.SQLiteConn) error {
-			if err := conn.RegisterFunc("hash", hashFunc, true); err != nil {
+			if err := conn.RegisterFunc("hash", HashFunc, true); err != nil {
 				return err
 			}
-			return conn.RegisterAggregator("agghash", func() *agghashAggregate {
-				return &agghashAggregate{}
+			return conn.RegisterAggregator("agghash", func() *AgghashAggregate {
+				return &AgghashAggregate{}
 			}, true)
 		},
 	})
