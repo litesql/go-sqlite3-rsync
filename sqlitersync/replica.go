@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/hash"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // insertPageSQL writes one page into the attached replica database.

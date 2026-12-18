@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // TestNewRsyncOptions pins the mapping from Options to the shared run

@@ -3,7 +3,7 @@ package sqlitersync
 import (
 	"errors"
 
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // sendHashSQL computes the hash of every sendHash entry: single-page

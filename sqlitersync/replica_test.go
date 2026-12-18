@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // TestReplicaFullCopy runs a full initial sync into an absent replica

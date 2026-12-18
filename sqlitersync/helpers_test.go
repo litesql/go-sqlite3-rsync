@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/hash"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // dbPageInfo opens a database file and returns its page size and page

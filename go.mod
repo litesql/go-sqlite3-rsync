@@ -1,4 +1,4 @@
-module github.com/caasmo/go-sqlite-rsync
+module github.com/litesql/go-sqlite3-rsync
 
 go 1.25.0
 

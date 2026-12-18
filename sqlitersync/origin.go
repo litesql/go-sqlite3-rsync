@@ -7,8 +7,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/hash"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // checkHashSQL verifies one received single-page hash: 1 when the

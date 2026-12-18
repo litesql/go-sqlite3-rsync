@@ -4,7 +4,7 @@ import (
 	"context"
 	"io"
 
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // Options configures one sync run. The zero value selects the

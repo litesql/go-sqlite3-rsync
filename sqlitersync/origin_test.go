@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/caasmo/go-sqlite-rsync/hash"
-	"github.com/caasmo/go-sqlite-rsync/wire"
+	"github.com/litesql/go-sqlite3-rsync/hash"
+	"github.com/litesql/go-sqlite3-rsync/wire"
 )
 
 // TestOriginFullCopy runs a full initial sync: the replica file does

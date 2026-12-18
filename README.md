@@ -1,11 +1,11 @@
 # go-sqlite-rsync
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/caasmo/go-sqlite-rsync)](https://pkg.go.dev/github.com/caasmo/go-sqlite-rsync)
-[![Test](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/test.yml/badge.svg)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/test.yml)
-[![golangci-lint](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/golangci-lint.yml/badge.svg)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/golangci-lint.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/coverage.json)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/test.yml)
-[![sloc](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/sloc.json)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/sloc.yml)
-[![deps](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/deps.json)](https://github.com/caasmo/go-sqlite-rsync/actions/workflows/dependencies.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/litesql/go-sqlite3-rsync)](https://pkg.go.dev/github.com/litesql/go-sqlite3-rsync)
+[![Test](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/test.yml/badge.svg)](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/test.yml)
+[![golangci-lint](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/golangci-lint.yml/badge.svg)](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/golangci-lint.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/coverage.json)](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/test.yml)
+[![sloc](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/sloc.json)](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/sloc.yml)
+[![deps](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/deps.json)](https://github.com/litesql/go-sqlite3-rsync/actions/workflows/dependencies.yml)
 [![port spec](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/caasmo/go-sqlite-rsync/master/.github/badges/sqlite3_rsync.json)](https://sqlite.org/rsync.html)
 [![GitHub Release](https://img.shields.io/github/v/release/caasmo/go-sqlite-rsync?style=flat)]()
 [![Built Go](https://img.shields.io/badge/built_with-Go-00ADD8.svg?style=flat)]()
@@ -28,7 +28,7 @@
 A sync is two calls, one for each side of the protocol, and both block until the sync ends:
 
 ```go
-import "github.com/caasmo/go-sqlite-rsync/sqlitersync"
+import "github.com/litesql/go-sqlite3-rsync/sqlitersync"
 
 origin, replica := net.Pipe() // any io.ReadWriter works
 go sqlitersync.Origin(ctx, origin, "origin.db", nil)
